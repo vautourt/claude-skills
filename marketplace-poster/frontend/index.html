@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Poster</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Marketplace Poster</h1>
+    <p class="subtitle">List once. Post everywhere.</p>
+  </header>
+
+  <main>
+    <!-- New Listing Form -->
+    <section id="new-listing">
+      <h2>New Listing</h2>
+      <form id="listing-form" enctype="multipart/form-data">
+
+        <div class="form-row">
+          <label for="title">Title <span class="req">*</span></label>
+          <input id="title" name="title" type="text" maxlength="80" required placeholder="e.g. iPhone 14 Pro 256GB Space Black" />
+        </div>
+
+        <div class="form-row two-col">
+          <div>
+            <label for="price">Price ($) <span class="req">*</span></label>
+            <input id="price" name="price" type="number" min="0.01" step="0.01" required placeholder="49.99" />
+          </div>
+          <div>
+            <label for="condition">Condition <span class="req">*</span></label>
+            <select id="condition" name="condition" required>
+              <option value="">Select…</option>
+              <option value="New">New</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Poor">Poor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="category">Category <span class="req">*</span></label>
+          <input id="category" name="category" type="text" required placeholder="e.g. Electronics, Clothing, Furniture…" list="category-list" />
+          <datalist id="category-list">
+            <option value="Electronics" />
+            <option value="Clothing" />
+            <option value="Furniture" />
+            <option value="Garden" />
+            <option value="Sporting Goods" />
+            <option value="Toys" />
+            <option value="Vehicles" />
+            <option value="Books" />
+            <option value="Home & Garden" />
+            <option value="Collectibles" />
+          </datalist>
+        </div>
+
+        <div class="form-row">
+          <label for="description">Description <span class="req">*</span></label>
+          <textarea id="description" name="description" rows="5" required placeholder="Describe the item, include condition details, dimensions, what's included…"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label>Photos</label>
+          <div id="drop-zone" class="drop-zone">
+            <span>Drag &amp; drop images here, or <label for="images" class="file-link">browse</label></span>
+            <input id="images" name="images" type="file" multiple accept="image/*" hidden />
+          </div>
+          <div id="image-previews" class="image-previews"></div>
+        </div>
+
+        <div class="form-row">
+          <label>Post to <span class="req">*</span></label>
+          <div class="platform-grid">
+            <label class="platform-toggle ebay">
+              <input type="checkbox" name="platform_ebay" value="ebay" />
+              <span class="platform-label">eBay</span>
+            </label>
+            <label class="platform-toggle facebook">
+              <input type="checkbox" name="platform_facebook" value="facebook" />
+              <span class="platform-label">Facebook Marketplace</span>
+            </label>
+            <label class="platform-toggle mercari">
+              <input type="checkbox" name="platform_mercari" value="mercari" />
+              <span class="platform-label">Mercari</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submit-btn">Post Listing</button>
+        <div id="form-error" class="error hidden"></div>
+      </form>
+    </section>
+
+    <!-- Listings History -->
+    <section id="listings-section">
+      <h2>Your Listings</h2>
+      <div id="listings-container">
+        <p class="muted">No listings yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
